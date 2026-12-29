@@ -1,3 +1,5 @@
+> **Support independent research (one-time or monthly):** [Sponsor on GitHub Sponsors](https://github.com/sponsors/staccDOTsol)
+
 # han-2612-stern-lean
 
 Standalone Lean 4 (`v4.37.1`, zero Mathlib, zero `Std` import, zero `sorry`, zero `native_decide`, standard 3 axioms only) formalization of structural theorems on the shifted Stern Hankel determinants
