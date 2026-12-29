@@ -35,6 +35,16 @@ H_k(n) = det(s(i + j + k))_{0 <= i, j <= n - 1}.
   ```
   At `n = 8, 9, 20, 21, 24, 25, 32, 33`, the two terms on the left and right have strictly different 2-adic valuations (e.g., `H_2(7) = 0` at `n = 8`), forcing `H_1(n) != 0` and `v_2(H_1(n)) = n - 1`. At `n = 4, 5, 12, 13, 16, 17, 28, 29`, the 2-adic valuations tie, allowing cancellations (`H_1(4) = 0`, `v_2(H_1(16)) = 20`).
 - **Odd primes**: For `n in {0, 1} (mod 4)` in `[1, 34]`: `H_1(n) mod 3` vanishes at `[4, 32]`; `mod 5` at `[4, 12, 17, 21, 24, 28]`; `mod 7` at `[4, 20, 28]`.
+- **C++17 3-prime CRT scan (`n = 1..400`, primes `1000000007, 1000000009, 998244353`)**:
+  - `H_1(n)` zeros in `[1, 400]`: **only `n = 4`** (no counterexample in `[5, 400]`).
+  - `H_2(n)` zeros in `[1, 400]`: **only `n = 7`**.
+- **Exact `v_2(H_1(n)) - (n - 2)` records in `[1, 100]`** (`n = 4` excluded):
+  - `n = 1 (mod 4 = 1): v_2 = 0, diff = 1`
+  - `n = 5 (mod 4 = 1): v_2 = 5, diff = 2`
+  - `n = 13 (mod 4 = 1): v_2 = 14, diff = 3`
+  - `n = 16 (mod 4 = 0): v_2 = 20, diff = 6`
+  - `n = 49 (mod 4 = 1): v_2 = 54, diff = 7`
+  - `n = 61 (mod 4 = 1): v_2 = 67, diff = 8` (still max in `[1, 100]`, consistent with slow logarithmic growth)
 
 ## 3. Open Gap
 
