@@ -1,3 +1,5 @@
+> Support independent math & formalization work (one-time or monthly): https://github.com/sponsors/staccDOTsol
+
 # han-2612-stern-lean
 
 **The only zero of H₁(n) for 1 ≤ n ≤ 400 is at n = 4.** The only zero of H₂ in that range is at n = 7. These are finite computational results. The conjecture H₁(n) ≠ 0 for every n ≥ 5 remains open in this repository.
