@@ -1,29 +1,10 @@
 /-
-Shifted Stern Hankel Determinants (arXiv:2612.26228, Guo-Niu Han Dec 2026 / FC#12775).
-Standalone Lean 4.37.1 formalization (zero Mathlib, zero Std import, zero sorry,
-zero native_decide, std-3 axioms only, -DautoImplicit=false).
-
-We prove:
-1. The exact Z[[x]] functional equation for H(x) = (1 - x^3)^2 * (S(x)/x),
-   where S(x) = sum_{n>=0} s(n) x^n is Stern's diatomic sequence:
-     (1 + x^3)^2 * H(x) = (1 + x + x^2) * H(x^2)
-   for ALL coefficients k : Nat (pure arithmetic induction from Stern's recurrence).
-
-2. Exact F_2[x] polynomial arithmetic (canonical bitmask representation) and
-   the exact 8-step purely periodic Han (2016) super C-fraction identity
-   for the unique power series root D(x) of
-     x^6 * D^2 + (1 + x + x^3 + x^4) * D + (1 + x + x^2 + x^3 + x^4) = 0
-   in F_2[[x]]:
-     steps = [(0, 1, 2), (0, 1+x, 2), (0, 1+x, 2), (0, 1, 2),
-              (0, 1+x, 2), (0, 1+x, 2), (0, 1, 2), (4, 1+x+x^3+x^4, 6)]
-   satisfies f_8(x) = D(x) identically in F_2(x)!
-
-   By Han's super C-fraction theorem (Adv. Math. 303 (2016) 295-321), this gives
-   the exact period-12 Hankel determinant pattern over F_2:
-     H_m(D) = 1 (mod 2)  <==>  m mod 12 not in {8, 9, 10, 11}.
-
-3. Exact coefficient verification that d(k) = (s(k+7) - 2*s(k+4) + s(k+1))/2 mod 2
-   agrees with the root D(x) of the quadratic equation above for k = 0..40.
+Shifted Stern Hankel determinants (arXiv:2612.26228, FC#12775).
+The functional equations of G and H hold coefficientwise for every natural k.
+The other results check an eight-step cycle of polynomial triples by bitmask
+arithmetic and the quadratic coefficients of the Stern-derived series at k = 0..39.
+The connection to an infinite continued fraction and the determinant pattern
+requires additional arguments outside this file.
 -/
 
 namespace Han2612Stern
@@ -171,14 +152,14 @@ theorem gSeq_func_eq (k : Nat) :
       have ho : (2 * m + 1) % 2 = 1 := by omega
       unfold coeff g2Seq
       have hnn : ¬ ((2 * m + 1 : Nat) : Int) < 0 := by omega
-      rw [if_neg hnn, Int.toNat_natCast, ho]
+      rw [ite_eq_right hnn, Int.toNat_natCast, ho]
       simp
     have ht1 : coeff g2Seq (((2 * m + 1 : Nat) : Int) - 1) = (stern (m + 1) : Int) := by
       have hnn : ¬ (((2 * m + 1 : Nat) : Int) - 1 < 0) := by omega
       have he : (((2 * m + 1 : Nat) : Int) - 1).toNat % 2 = 0 := by omega
       have hd : (((2 * m + 1 : Nat) : Int) - 1).toNat / 2 = m := by omega
       unfold coeff g2Seq
-      rw [if_neg hnn, he, hd]
+      rw [ite_eq_right hnn, he, hd]
       simp [gSeq]
     have ht2 : coeff g2Seq (((2 * m + 1 : Nat) : Int) - 2) = 0 := by
       by_cases hm0 : m = 0
@@ -186,7 +167,7 @@ theorem gSeq_func_eq (k : Nat) :
       · have hnn : ¬ (((2 * m + 1 : Nat) : Int) - 2 < 0) := by omega
         have ho : (((2 * m + 1 : Nat) : Int) - 2).toNat % 2 = 1 := by omega
         unfold coeff g2Seq
-        rw [if_neg hnn, ho]
+        rw [ite_eq_right hnn, ho]
         simp
     rw [h1, ht0, ht1, ht2]
     omega
@@ -226,7 +207,7 @@ theorem hSeq_func_eq (k : Nat) :
     · have h := gSeq_func_eq j.toNat
       have hto : ((j.toNat : Nat) : Int) = j := Int.toNat_of_nonneg (by omega)
       rw [hto] at h
-      have hL_g : coeff gSeq j = gSeq j.toNat := by unfold coeff; rw [if_neg hj]
+      have hL_g : coeff gSeq j = gSeq j.toNat := by unfold coeff; rw [ite_eq_right hj]
       rw [hL_g, h]
   have hR : ∀ (j : Int),
       coeff h2Seq j = coeff g2Seq j - 2 * coeff g2Seq (j - 6) + coeff g2Seq (j - 12) := by
@@ -239,7 +220,7 @@ theorem hSeq_func_eq (k : Nat) :
       · have hL_step := hL (j.toNat / 2 : Nat)
         have hstep_eq : coeff hSeq (j.toNat / 2 : Nat) = hSeq (j.toNat / 2) := by
           unfold coeff
-          rw [if_neg (by omega : ¬ ((j.toNat / 2 : Nat) : Int) < 0), Int.toNat_natCast]
+          rw [ite_eq_right (by omega : ¬ ((j.toNat / 2 : Nat) : Int) < 0), Int.toNat_natCast]
         have h1 : hSeq (j.toNat / 2) =
             coeff gSeq (j.toNat / 2 : Nat) -
             2 * coeff gSeq ((j.toNat / 2 : Nat) - 3) +
@@ -283,7 +264,6 @@ theorem hSeq_func_eq (k : Nat) :
   have hg0 := hG (k : Int)
   have hg6 := hG ((k : Int) - 6)
   have hg12 := hG ((k : Int) - 12)
-  have hs : ∀ (a b : Int), a - b = a - b := fun _ _ => rfl
   simp only [show (k : Int) - 3 - 3 = (k : Int) - 6 by omega,
              show (k : Int) - 3 - 6 = (k : Int) - 9 by omega,
              show (k : Int) - 6 - 3 = (k : Int) - 9 by omega,
@@ -300,27 +280,21 @@ theorem hSeq_func_eq (k : Nat) :
 
 /-! ### Section 2: Exact `F_2[x]` polynomial arithmetic and 8-step periodic Han super C-fraction -/
 
-/-- Polynomial degree in `F_2[x]` (represented as a `Nat` bitmask, `-1` for `0`). -/
-def pdeg (p : Nat) : Nat :=
-  if p == 0 then 0 else pdeg (p >>> 1) + 1
-termination_by p
-decreasing_by
-  have : p ≠ 0 := by intro h; subst h; simp_all
-  omega
+/-- Bit length of the polynomial mask, zero for 0 and degree plus one otherwise. -/
+def pdeg (p : Nat) : Nat := if p == 0 then 0 else p.log2 + 1
 
 /-- Multiplication in `F_2[x]` using structural fuel (reduces cleanly inside kernel `decide`). -/
 def pmulAux : Nat -> Nat -> Nat -> Nat
   | 0, _, _ => 0
   | f + 1, a, b =>
-    if b == 0 then 0
-    else
-      let rest := pmulAux f (a <<< 1) (b >>> 1)
-      if (b &&& 1) == 1 then rest ^^^ a else rest
+    let rest := pmulAux f (a <<< 1) (b >>> 1)
+    if (b &&& 1) == 1 then rest ^^^ a else rest
 
-def pmul (a b : Nat) : Nat := pmulAux 32 a b
+/-- Each recursion consumes the low bit of b, including any bits beyond bit 31. -/
+def pmul (a b : Nat) : Nat := pmulAux (pdeg b) a b
 
-/-- One certified Han step: checks `fac * (A', B', C') = (nA, nB, nC)` over `F_2[x]`
-    where `f = x^k * g`, `1/g = u + x^cut * f_next`. -/
+/-- Substitute f = x^k / (u + x^cut * f_next) into A*f² + B*f + C.
+    Return the three coefficients after clearing the denominator in characteristic two. -/
 def substHanRaw (A B C k u cut : Nat) : Nat × Nat × Nat :=
   let A1 := A <<< (2 * k)
   let B1 := B <<< k
@@ -336,25 +310,26 @@ def A0 : Nat := 1 <<< 6
 def B0 : Nat := 0b11011
 def C0 : Nat := 0b11111
 
-/-- One certified Han step: checks `fac * (A', B', C') = (nA, nB, nC)` over `F_2[x]`
-    and `fac != 0`. -/
+/-- For this cycle, check the constant terms of A and B, the order k of C,
+    u with constant term 1 and degree below cut, the cut and the monomial factor.
+    Check the three coefficient identities without polynomial division. -/
 def checkStep (A B C k u cut fac A' B' C' : Nat) : Bool :=
   let (nA, nB, nC) := substHanRaw A B C k u cut
-  (fac != 0) && (pmul A' fac == nA) && (pmul B' fac == nB) && (pmul C' fac == nC)
+  A % 2 == 0 && B % 2 == 1 && C % (1 <<< (k + 1)) == 1 <<< k &&
+    u % 2 == 1 && u < (1 <<< cut) && cut == k + 2 && fac == 1 <<< (2 * k + 2) &&
+    pmul A' fac == nA && pmul B' fac == nB && pmul C' fac == nC
 
-/-- Exact symbolic certificate for the 8-step purely periodic Han (2016) super C-fraction
-    of `D(x)` in `F_2(x)`: every single cancellation factor is a pure power of `x`
-    (`x^2` for steps 0..6, `x^10` for step 7), returning EXACTLY to `(A0, B0, C0)`!
-    Proved by kernel reduction (`decide`): 0 `sorry`, 0 `native_decide`, 0 axioms! -/
+/-- Eight bitmask substitutions return to the initial quadratic triple.
+    The factors are x² for steps 0..6 and x^10 for step 7. -/
 theorem han_period8_exact :
-    checkStep 0b1000000 0b11011 0b11111 0 0b1 2 0b100 0b1111100 0b11011 0b10001 = true ∧
+    checkStep A0 B0 C0 0 0b1 2 0b100 0b1111100 0b11011 0b10001 = true ∧
     checkStep 0b1111100 0b11011 0b10001 0 0b11 2 0b100 0b1000100 0b11011 0b1 = true ∧
     checkStep 0b1000100 0b11011 0b1 0 0b11 2 0b100 0b100 0b11011 0b11011 = true ∧
     checkStep 0b100 0b11011 0b11011 0 0b1 2 0b100 0b1101100 0b11011 0b1 = true ∧
     checkStep 0b1101100 0b11011 0b1 0 0b11 2 0b100 0b100 0b11011 0b10001 = true ∧
     checkStep 0b100 0b11011 0b10001 0 0b11 2 0b100 0b1000100 0b11011 0b11111 = true ∧
     checkStep 0b1000100 0b11011 0b11111 0 0b1 2 0b100 0b1111100 0b11011 0b10000 = true ∧
-    checkStep 0b1111100 0b11011 0b10000 4 0b11011 6 0b10000000000 0b1000000 0b11011 0b11111 = true := by
+    checkStep 0b1111100 0b11011 0b10000 4 0b11011 6 0b10000000000 A0 B0 C0 = true := by
   decide
 
 /-! ### Section 3: Exact coefficient check of `D(x)` against Stern's sequence -/

@@ -1,10 +1,9 @@
 /-
 Shifted Stern Hankel Determinants (arXiv:2612.26228, Guo-Niu Han Dec 2026 / FC#12775).
-Companion Lean 4.37.1 file proving the exact mod-2 border reduction of H_1(n)
-for ALL k, j : Nat (zero Mathlib, zero Std import, zero sorry, zero native_decide,
-zero warnings, std-3 axioms only, -DautoImplicit=false).
+Row divisibility and border-entry identities used in reducing H_1(n) modulo 2.
+The passage from these identities to the determinant is outside this file.
 
-Main theorems proved unconditionally for ALL natural numbers:
+Main identities hold for every natural index. Differences use signed integers.
   1. stern_mod2_eq:       stern k % 2 = if k % 3 == 0 then 0 else 1
   2. stern_mod2_periodic: stern (k + 3) % 2 = stern k % 2
   3. row_diff_even:       2 | (stern (k + 3) - stern k)

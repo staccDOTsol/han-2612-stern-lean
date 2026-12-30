@@ -1,53 +1,82 @@
-# Shifted Stern Hankel Determinants: Findings (`arXiv:2612.26228`, `FC#12775`)
+# Shifted Stern Hankel determinants
 
-Let `s(n)` be Stern's diatomic sequence (`s(0) = 0, s(1) = 1, s(2n) = s(n), s(2n+1) = s(n) + s(n+1)`), and let
+For Stern’s diatomic sequence s, write H_r(n) = det(s(i+j+r)) with 0 ≤ i,j < n. The [Lean results](README.md#what-lean-proves) concern coefficients, polynomial substitutions, row divisibility and border identities. The determinant ranges below are computational.
 
+## Zeros through order 400
+
+| Shift r | Orders tested | All three residues zero | Integer expansion | Other orders with a nonzero residue |
+|---|---|---|---|---|
+| 1 | 1..400 | 4 | H₁(4) = 0 over 24 permutations | 399 |
+| 2 | 1..400 | 7 | H₂(7) = 0 over 5,040 permutations | 399 |
+
+[The C++ scan](scan_h1.cpp) computes every leading minor for each shift modulo each of 1000000007, 1000000009 and 998244353. A nonzero residue at any prime suffices to prove nonvanishing. When all three vanish, the integer could still be a nonzero multiple of their product. The scan rejects any unexpected list before expanding the two candidates exactly.
+
+One elimination of the order-400 matrix gives all 400 residues for a shift and prime. Fix a prefix of n rows. If each of the first n pivots lies within the prefix, the signed product of those pivots gives its leading determinant. Otherwise consider the first swap crossing the boundary. Because the search takes the first available nonzero pivot, the entire remaining portion of that column inside the prefix is zero. The leading square is singular. The algorithm continues with the larger matrix and fails if it runs out of pivots there.
+
+Python computes H₁ and H₂ over the integers independently for all 400 sizes. The gate reduces each result modulo each prime and compares all 2,400 values with the C++ output.
+
+## What the 117 parity comparisons cover
+
+For the H₁ matrix with original rows Rᵢ, form M using R₀, R₁, (R₂−R₁−R₀)/2 and then (Rᵢ−Rᵢ₋₃)/2 for i ≥ 3. These operations give H₁(n) = 2^(n−2) det M. The same column subtractions without division leave a top-left block invertible mod 2 and a top-right block zero mod 2. Call the lower-right (n−2) × (n−2) block B.
+
+[The Python verifier](check_hankel.py) constructs both matrices for every n = 3..119, checks the block entries over the integers, and computes both determinants over F₂. It compares each with the parity of the exact quotient H₁(n)/2^(n−2).
+
+| n mod 4 | Count | det M mod 2 = det B mod 2 | Consequence |
+|---|---|---|---|
+| 2, 3 | 59 | 1 | v₂(H₁(n)) = n−2 |
+| 0, 1 | 58 | 0 | 2^(n−1) divides H₁(n), including the zero at n = 4 |
+
+With zero-based indices, the integer entries are given by
+
+```text
+r₂(j) = (s(j+3) − s(j+2) − s(j+1))/2
+b₀(j) = r₂(j+3) − r₂(j)
+d(j)  = (s(j+7) − 2s(j+4) + s(j+1))/2
+B     = [ r₂(2)−r₂(1)−r₂(0)       b₀ᵀ       ]
+        [ b₀                     (d(i+j))  ]
 ```
-H_k(n) = det(s(i + j + k))_{0 <= i, j <= n - 1}.
+
+The last block has order n−3. Lean proves for every j that
+
+```text
+b₀(j+1) − b₀(j) = d(j) + (s(j+4) − s(j+1)) − (s(j+6) − s(j+3))
+b₀(j+1) − b₀(j) ≡ d(j)             (mod 2)
+b₀(j)           ≡ 1 + Σ_{k<j} d(k)  (mod 2).
 ```
 
-## 1. Proved and Formalized in Lean 4.37.1 (`staccDOTsol/han-2612-stern-lean`, `a2eabd3`)
+Python checks the border prefix for j = 0..115 and the quadratic for k = 0..230. The 60 determinants det(d(i+j)) mod 2 of orders m = 1..60 give five repetitions of `111111100001`, starting at m = 1. The zero positions have m mod 12 in {8, 9, 10, 11} in this range.
 
-- `Han2612Stern.lean` (`394L`, zero Mathlib, zero `Std`, std-3 axioms):
-  - `gSeq_func_eq`: `G(x) = (1 + x + x^2) * G(x^2)` in `Z[[x]]` for `G(x) = S(x)/x`.
-  - `hSeq_func_eq`: `(1 + x^3)^2 * H(x) = (1 + x + x^2) * H(x^2)` in `Z[[x]]` for `H(x) = (1 - x^3)^2 * G(x)`.
-  - `han_period8_exact`: exact 8-step purely periodic Han (2016) super C-fraction `f_8(x) = D(x)` in `F_2(x)` for the root `D(x)` of `x^6 * D^2 + (1 + x + x^3 + x^4) * D + (1 + x + x^2 + x^3 + x^4) = 0`, with pure `x`-power cancellations `fac = x^2` (steps `0..6`) and `fac = x^10` (step `7`).
-  - `hSeq_even_0_39`, `dSeq_quad_0_39`: exact checks for `k < 40`.
-- `Han2612Border.lean` (`249L`, zero Mathlib, zero `Std`, 0 errors / 0 warnings, std-3 axioms):
-  - `stern_mod2_eq`: `stern k % 2 = if k % 3 = 0 then 0 else 1` (all `k`).
-  - `stern_mod2_periodic`: `stern (k + 3) % 2 = stern k % 2` (all `k`).
-  - `row_diff_even`: `2 | (stern (k + 3) - stern k)` (all `k`).
-  - `row2_even`: `2 | (stern (j + 3) - stern (j + 2) - stern (j + 1))` (all `j`).
-  - `border_diff_exact`, `border_diff_mod2`, `border_prefix_mod2`: exact proof that the border row `b0` of `B(n)` satisfies `b0Int (j+1) - b0Int j = dInt j (mod 2)` and `b0Int j = 1 + sum_{k<j} dInt k (mod 2)` for all `j`.
+## Exact valuations and small primes
 
-## 2. Numerical Structure for `n in {2, 3} (mod 4)` vs `n in {0, 1} (mod 4)`
+The Python computation uses fraction-free Bareiss elimination with exact division checks. It records a zero leading minor before exchanging adjacent rows to proceed. All larger leading squares contain both rows. If the adjacent pivot is insufficient, verification fails.
 
-- **`n in {2, 3} (mod 4)`**: For all `n = 3..119` (`117/117`, zero exceptions), `det(M(n)) = 1 (mod 2)`, i.e. **`v_2(H_1(n)) = n - 2` exactly** (hence `H_1(n) != 0`).
-- **`n in {0, 1} (mod 4)`**: **`v_2(H_1(n)) - (n - 2)` is unbounded** in `[1, 65]`:
-  - `n = 4`: `H_1(4) = 0` (`v_2 = inf`)
-  - `n = 16`: `v_2(H_1(16)) = 20 = (n - 2) + 6`
-  - `n = 49`: `v_2(H_1(49)) = 54 = (n - 2) + 7`
-  - `n = 61`: `v_2(H_1(61)) = 67 = (n - 2) + 8`
-  Thus **no fixed mod-`2^k` congruence** can rule out zeros for `n in {0, 1} (mod 4)` (unlike `H_0(n)`, where `v_2(H_0(n)) - (n - 2)` is identically `0` for `n = 0, 2, 3 mod 4` and `1` for `n = 1 mod 4`).
-- **Desnanot-Jacobi identity** (verified exact for `n = 2..11`):
-  ```
-  H_0(n + 1) * H_2(n - 1) = H_0(n) * H_2(n) - H_1(n)^2 .
-  ```
-  At `n = 8, 9, 20, 21, 24, 25, 32, 33`, the two terms on the left and right have strictly different 2-adic valuations (e.g., `H_2(7) = 0` at `n = 8`), forcing `H_1(n) != 0` and `v_2(H_1(n)) = n - 1`. At `n = 4, 5, 12, 13, 16, 17, 28, 29`, the 2-adic valuations tie, allowing cancellations (`H_1(4) = 0`, `v_2(H_1(16)) = 20`).
-- **Odd primes**: For `n in {0, 1} (mod 4)` in `[1, 34]`: `H_1(n) mod 3` vanishes at `[4, 32]`; `mod 5` at `[4, 12, 17, 21, 24, 28]`; `mod 7` at `[4, 20, 28]`.
-- **C++17 3-prime CRT scan (`n = 1..400`, primes `1000000007, 1000000009, 998244353`)**:
-  - `H_1(n)` zeros in `[1, 400]`: **only `n = 4`** (no counterexample in `[5, 400]`).
-  - `H_2(n)` zeros in `[1, 400]`: **only `n = 7`**.
-- **Exact `v_2(H_1(n)) - (n - 2)` records in `[1, 100]`** (`n = 4` excluded):
-  - `n = 1 (mod 4 = 1): v_2 = 0, diff = 1`
-  - `n = 5 (mod 4 = 1): v_2 = 5, diff = 2`
-  - `n = 13 (mod 4 = 1): v_2 = 14, diff = 3`
-  - `n = 16 (mod 4 = 0): v_2 = 20, diff = 6`
-  - `n = 49 (mod 4 = 1): v_2 = 54, diff = 7`
-  - `n = 61 (mod 4 = 1): v_2 = 67, diff = 8` (still max in `[1, 100]`, consistent with slow logarithmic growth)
+For H₀, order 1 gives zero. At every n = 2..120, v₂(H₀(n)) equals n−2 plus one when n ≡ 1 mod 4, and equals n−2 otherwise.
 
-## 3. Open Gap
+At n = 4, v₂(H₁(n)) is infinite. Among the other 99 orders in 1..100 the successive records are
 
-- Completing `FC#12775` (`H_1(n) != 0` for all `n >= 5`) requires:
-  1. Closing `det(B(n)) = 1 (mod 2)` for all `n in {2, 3} (mod 4)` inside Lean using `Han2612Stern` + `Han2612Border` (the border `b0[j] = 1 + sum_{k<j} d[k]`).
-  2. Finding a non-2-adic (or higher-order / multi-prime / real-analytic) invariant ruling out `H_1(n) = 0` for `n in {0, 1} (mod 4)` when `v_2(H_0(n+1) H_2(n-1)) = v_2(H_0(n) H_2(n))`.
+| n | 1 | 5 | 13 | 16 | 49 | 61 |
+|---|---|---|---|---|---|---|
+| v₂(H₁(n)) | 0 | 5 | 14 | 20 | 54 | 67 |
+| Excess over n−2 | 1 | 2 | 3 | 6 | 7 | 8 |
+
+The largest finite excess observed through order 100 is 8. This leaves its long-term growth unresolved.
+
+For every n = 2..119 the verifier checks the Desnanot–Jacobi identity
+
+```text
+H₀(n+1) H₂(n−1) = H₀(n) H₂(n) − H₁(n)².
+```
+
+Restricting to n = 4..33 with n ≡ 0 or 1 mod 4, the two products have unequal 2-adic valuations at 8, 9, 20, 21, 24, 25, 32 and 33. Each has v₂(H₁(n)) = n−1. The product valuations tie at 4, 5, 12, 13, 16, 17, 28 and 29, where cancellation is possible.
+
+For the 17 orders in 1..34 with n ≡ 0 or 1 mod 4, the 51 residue checks give these complete lists.
+
+| Prime | Orders where H₁ vanishes modulo the prime |
+|---|---|
+| 3 | 4, 32 |
+| 5 | 4, 12, 17, 21, 24, 28 |
+| 7 | 4, 20, 28 |
+
+## Open question
+
+The finite scans leave H₁(n) ≠ 0 for all n ≥ 5 unproved. A proof along this route would need to extend the bordered determinant parity result to all n ≡ 2 or 3 mod 4 and handle the even reduced determinants in the other two residue classes.

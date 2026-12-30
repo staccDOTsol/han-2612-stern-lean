@@ -1,0 +1,944 @@
+{
+  "proofs": {
+    "Han2612Stern.lean": {
+      "Han2612Stern.coeff.eq_1": [],
+      "Han2612Stern.dSeq_quad_0_39": [
+        "propext",
+        "Classical.choice"
+      ],
+      "Han2612Stern.g2Seq.eq_1": [],
+      "Han2612Stern.gSeq.eq_1": [],
+      "Han2612Stern.gSeq_func_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_11": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_12": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_13": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_14": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_15": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_16": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_17": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_18": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_19": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_20": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_21": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_22": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_23": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_24": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_25": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.gSeq_func_eq._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.h2Seq.eq_1": [],
+      "Han2612Stern.hSeq.eq_1": [],
+      "Han2612Stern.hSeq_even_0_39": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_11": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_12": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_13": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_14": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_16": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_17": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_18": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_19": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_20": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_21": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_22": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_23": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_24": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_25": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_26": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_27": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_28": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_29": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_30": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_31": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.hSeq_func_eq._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.han_period8_exact": [
+        "propext",
+        "Classical.choice"
+      ],
+      "Han2612Stern.stern.eq_1": [],
+      "Han2612Stern.sternAux.eq_1": [],
+      "Han2612Stern.sternAux.eq_2": [],
+      "Han2612Stern.sternAux.eq_3": [],
+      "Han2612Stern.sternAux.eq_4": [],
+      "Han2612Stern.sternAux.eq_def": [],
+      "Han2612Stern.sternAux.match_1.congr_eq_1": [],
+      "Han2612Stern.sternAux.match_1.congr_eq_2": [],
+      "Han2612Stern.sternAux.match_1.congr_eq_3": [],
+      "Han2612Stern.sternAux.match_1.congr_eq_4": [],
+      "Han2612Stern.sternAux_eq_of_ge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.sternAux_eq_of_ge._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_even._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_odd._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Stern.stern_one": [
+        "propext"
+      ],
+      "Han2612Stern.stern_zero": [
+        "propext"
+      ],
+      "_private.Han2612Stern.0.Han2612Stern.sternAux.match_1.eq_1": [],
+      "_private.Han2612Stern.0.Han2612Stern.sternAux.match_1.eq_2": [],
+      "_private.Han2612Stern.0.Han2612Stern.sternAux.match_1.eq_3": [],
+      "_private.Han2612Stern.0.Han2612Stern.sternAux.match_1.eq_4": []
+    },
+    "Han2612Border.lean": {
+      "Han2612Border.b0_initial": [],
+      "Han2612Border.border_diff_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_exact._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_mod2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_diff_mod2._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_prefix_mod2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.border_prefix_mod2._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.d_num_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.d_num_even._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row2_even._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row_diff_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.row_diff_even._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux.eq_1": [],
+      "Han2612Border.sternAux.eq_2": [],
+      "Han2612Border.sternAux.eq_3": [],
+      "Han2612Border.sternAux.eq_4": [],
+      "Han2612Border.sternAux.eq_def": [],
+      "Han2612Border.sternAux.match_1.congr_eq_1": [],
+      "Han2612Border.sternAux.match_1.congr_eq_2": [],
+      "Han2612Border.sternAux.match_1.congr_eq_3": [],
+      "Han2612Border.sternAux.match_1.congr_eq_4": [],
+      "Han2612Border.sternAux_eq_of_ge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.sternAux_eq_of_ge._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_even._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_10": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_11": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_12": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_13": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_14": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_15": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_8": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_eq._proof_1_9": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_periodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_mod2_periodic._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_odd._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Han2612Border.stern_one": [],
+      "Han2612Border.stern_zero": [],
+      "Han2612Border.sumD.eq_1": [],
+      "Han2612Border.sumD.eq_2": [],
+      "Han2612Border.sumD.eq_def": [],
+      "Han2612Border.sumD.match_1.congr_eq_1": [],
+      "Han2612Border.sumD.match_1.congr_eq_2": [],
+      "_private.Han2612Border.0.Han2612Border.sternAux.match_1.eq_1": [],
+      "_private.Han2612Border.0.Han2612Border.sternAux.match_1.eq_2": [],
+      "_private.Han2612Border.0.Han2612Border.sternAux.match_1.eq_3": [],
+      "_private.Han2612Border.0.Han2612Border.sternAux.match_1.eq_4": [],
+      "_private.Han2612Border.0.Han2612Border.sumD.match_1.eq_1": [],
+      "_private.Han2612Border.0.Han2612Border.sumD.match_1.eq_2": []
+    },
+    "ci/Spec.lean": {
+      "Spec.Border.b0_initial": [],
+      "Spec.Border.border_diff_exact": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.border_diff_mod2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.border_prefix_mod2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.d_num_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.row2_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.row_diff_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.sternAux_eq_of_ge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.stern_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.stern_mod2_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.stern_mod2_periodic": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.stern_odd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Border.stern_one": [],
+      "Spec.Border.stern_zero": [],
+      "Spec.Stern.dSeq_quad_0_39": [
+        "propext",
+        "Classical.choice"
+      ],
+      "Spec.Stern.gSeq_func_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.hSeq_even_0_39": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.hSeq_func_eq": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.han_period8_exact": [
+        "propext",
+        "Classical.choice"
+      ],
+      "Spec.Stern.sternAux_eq_of_ge": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.stern_even": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.stern_odd": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.Stern.stern_one": [
+        "propext"
+      ],
+      "Spec.Stern.stern_zero": [
+        "propext"
+      ],
+      "Spec.initial_masks": [],
+      "Spec.same_numerator": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_numerator._proof_1_1": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_numerator._proof_1_2": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_numerator._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_numerator._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_numerator._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern._proof_1_3": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern._proof_1_4": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern._proof_1_5": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern._proof_1_6": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.same_stern._proof_1_7": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ],
+      "Spec.wide_product": [
+        "propext",
+        "Classical.choice"
+      ]
+    }
+  },
+  "smoke": [
+    {
+      "source": "scan_h1.cpp",
+      "args": [],
+      "stderr": "",
+      "stdout_sha256": "59e3eccac00cde79d6182cc69adf5e7780728c376c914c4cbcab94b3a13bb603",
+      "stdout_lines": 805,
+      "summary": [
+        "primes 1000000007 1000000009 998244353",
+        "checks 800 2400",
+        "candidate 1 4 exact 0 terms 24",
+        "candidate 2 7 exact 0 terms 5040"
+      ]
+    },
+    {
+      "source": "check_hankel.py",
+      "args": [],
+      "stderr": "",
+      "stdout_sha256": "a87d4d490be0b06e1fc5c25ad6d6d8ff1ac76c71c65412d690df67f65216fcf7",
+      "stdout_lines": 410,
+      "summary": [
+        "minors H0=120 H1=400 H2=400",
+        "quadratic coefficients=231 H_m(D)=60 bits=111111100001111111100001111111100001111111100001111111100001",
+        "border prefixes=116 M,B pairs=117 odd=59 even=58",
+        "zeros H0,H1,H2=[[1], [4], [7]] H0 valuations=119",
+        "H1 finite valuations through 100=99 records(n,v2,excess)=[(1, 0, 1), (5, 5, 2), (13, 14, 3), (16, 20, 6), (49, 54, 7), (61, 67, 8)]",
+        "Desnanot-Jacobi=118 ties=[4, 5, 12, 13, 16, 17, 28, 29] unequal=[8, 9, 20, 21, 24, 25, 32, 33]",
+        "odd-prime residues=51 zeros={3: [4, 32], 5: [4, 12, 17, 21, 24, 28], 7: [4, 20, 28]}"
+      ]
+    }
+  ]
+}
